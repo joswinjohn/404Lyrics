@@ -456,7 +456,8 @@ const LXVisualizer = (() => {
 			const k = dt / 16.7;
 			if (playing) {
 				if (state.an) sample(state.an, pos, reading);
-				else synth(clock, reading);
+				// A host that can hear the music (see spotifast/main.js) fills the reading in itself.
+				else if (!(host && host.listen && host.listen(reading, clock))) synth(clock, reading);
 			} else {
 				// Paused: settle into a slow, quiet breathing rather than freezing.
 				reading.level = 0.14 + 0.04 * Math.sin(clock / 1400);

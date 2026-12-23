@@ -1,0 +1,279 @@
+{
+	"id": "404lyrics",
+	"name": "404Lyrics",
+	"version": "1.0.0",
+	"description": "Immersive lyrics with word-by-word karaoke, translation, a visualizer and shareable lyric cards.",
+	"author": "Christian Reitbauer-Rieger",
+	"license": "GPL-3.0",
+	"api": 1,
+	"scripts": [
+		"spotifast/host.js",
+		"src/net.js",
+		"src/settings.js",
+		"src/player.js",
+		"src/colors.js",
+		"src/sync.js",
+		"src/visualizer.js",
+		"src/providers.js",
+		"src/translate.js",
+		"src/sharecard.js",
+		"spotifast/main.js"
+	],
+	"permissions": {
+		"network": [
+			"music.163.com",
+			"lrclib.net",
+			"translate.googleapis.com",
+			"clients5.google.com",
+			"api.mymemory.translated.net"
+		],
+		"playback": true,
+		"lyrics": true,
+		"audio": true
+	},
+	"surfaces": [
+		"lyrics"
+	],
+	"settings": [
+		{
+			"key": "translate-enabled",
+			"title": "Enable translation",
+			"description": "Sends the lyrics to Google Translate or MyMemory.",
+			"type": "toggle",
+			"default": false
+		},
+		{
+			"key": "translate-lang",
+			"title": "Translation language",
+			"type": "select",
+			"default": "",
+			"options": [
+				[
+					"",
+					"Automatic"
+				],
+				[
+					"en",
+					"English"
+				],
+				[
+					"es",
+					"Spanish"
+				],
+				[
+					"pt",
+					"Portuguese"
+				],
+				[
+					"fr",
+					"French"
+				],
+				[
+					"de",
+					"German"
+				],
+				[
+					"it",
+					"Italian"
+				],
+				[
+					"nl",
+					"Dutch"
+				],
+				[
+					"pl",
+					"Polish"
+				],
+				[
+					"ru",
+					"Russian"
+				],
+				[
+					"uk",
+					"Ukrainian"
+				],
+				[
+					"tr",
+					"Turkish"
+				],
+				[
+					"ar",
+					"Arabic"
+				],
+				[
+					"hi",
+					"Hindi"
+				],
+				[
+					"id",
+					"Indonesian"
+				],
+				[
+					"vi",
+					"Vietnamese"
+				],
+				[
+					"th",
+					"Thai"
+				],
+				[
+					"ja",
+					"Japanese"
+				],
+				[
+					"ko",
+					"Korean"
+				],
+				[
+					"zh",
+					"Chinese"
+				],
+				[
+					"sv",
+					"Swedish"
+				],
+				[
+					"fi",
+					"Finnish"
+				],
+				[
+					"el",
+					"Greek"
+				]
+			]
+		},
+		{
+			"key": "karaoke",
+			"title": "Word-by-word when available",
+			"description": "Looks the song up on Netease for word timing.",
+			"type": "toggle",
+			"default": true
+		},
+		{
+			"key": "focus-mode",
+			"title": "Focus Mode",
+			"description": "Only the line being sung and its neighbours.",
+			"type": "toggle",
+			"default": false
+		},
+		{
+			"key": "bg-style",
+			"title": "Background style",
+			"type": "select",
+			"default": "artwork",
+			"options": [
+				[
+					"artwork",
+					"Artwork blur"
+				],
+				[
+					"gradient",
+					"Dynamic gradient"
+				],
+				[
+					"solid",
+					"Solid"
+				]
+			]
+		},
+		{
+			"key": "bg-blur",
+			"title": "Blur strength",
+			"type": "range",
+			"default": 70,
+			"min": 0,
+			"max": 100
+		},
+		{
+			"key": "bg-dim",
+			"title": "Background dim",
+			"type": "range",
+			"default": 50,
+			"min": 0,
+			"max": 100
+		},
+		{
+			"key": "bg-anim",
+			"title": "Background animation",
+			"type": "select",
+			"default": "normal",
+			"options": [
+				[
+					"off",
+					"Off"
+				],
+				[
+					"low",
+					"Low"
+				],
+				[
+					"normal",
+					"Normal"
+				],
+				[
+					"high",
+					"High"
+				]
+			]
+		},
+		{
+			"key": "autohide",
+			"title": "Auto-hide controls",
+			"type": "toggle",
+			"default": true
+		},
+		{
+			"key": "visualizer",
+			"title": "Fullscreen visualizer",
+			"description": "An audio-reactive orb, in full screen only.",
+			"type": "toggle",
+			"default": true
+		},
+		{
+			"key": "viz-intensity",
+			"title": "Visualizer intensity",
+			"type": "select",
+			"default": "normal",
+			"options": [
+				[
+					"low",
+					"Subtle"
+				],
+				[
+					"normal",
+					"Normal"
+				],
+				[
+					"high",
+					"Intense"
+				]
+			]
+		},
+		{
+			"key": "viz-pulse",
+			"title": "Shockwave sync",
+			"type": "select",
+			"default": "beat",
+			"options": [
+				[
+					"beat",
+					"Song beat"
+				],
+				[
+					"bass",
+					"Bass hits"
+				]
+			]
+		},
+		{
+			"key": "clear-cache",
+			"title": "Clear translation cache",
+			"type": "button"
+		},
+		{
+			"key": "refetch",
+			"title": "Re-fetch lyrics",
+			"type": "button"
+		}
+	]
+}

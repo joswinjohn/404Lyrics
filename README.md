@@ -121,6 +121,25 @@ first.
 Restart Spotify afterwards. Open it from the playbar Lyrics button, from
 Spotify's own Lyrics button, or from the `404Lyrics` entry in the sidebar.
 
+### Spotifast
+
+This folder is also a plugin for [Spotifast](https://spotifast.rocks), a native
+Spotify client without a browser. Put it (or a link to it) in Spotifast's
+plugins folder (**Settings > Plugins > Open folder**), click **Refresh** and
+turn 404Lyrics on. It then draws the lyrics panel and full screen lyrics.
+
+The providers, translation, colours, sync, visualizer and lyric cards are the
+same files in `src/`; `spotifast/host.js` stands in for Spicetify and
+`spotifast/main.js` draws the view, which on Spotifast is a canvas. The
+settings are in Spotifast's own Settings page. What differs:
+
+- The visualizer follows the live sound of the computer Spotifast plays on,
+  without an audio input, and its beats are heard, not read from Spotify's
+  analysis. While another device plays, it makes up its motion.
+- Lines away from the sung one fade without blurring, and text has no glow.
+- The typeface is Spotifast's.
+- There is no sidebar box: the lyrics panel takes its place.
+
 ### Uninstall
 
 ```sh
