@@ -3,12 +3,12 @@
  * Copyright (C) 2026 Christian Reitbauer-Rieger. Licensed under GPL-3.0 (see LICENSE).
  *
  * Spotifast has no web page: a plugin draws its view on a canvas. This file is
- * to Spotifast what index.js, src/ui.js and style.css are to Spicetify - the
- * same state, the same race rules and the same look, painted instead of laid
- * out. It draws the lyrics panel (`frame.mode` "panel") and full screen lyrics
- * ("fullscreen").
+ * to Spotifast what index.js, src/ui.js and style.css are to the original
+ * Spicetify app (not in this repository) - the same state, the same race rules
+ * and the same look, painted instead of laid out. It draws the lyrics panel
+ * (`frame.mode` "panel") and full screen lyrics ("fullscreen").
  *
- * Race safety is index.js's: every load takes a token and an AbortController,
+ * Race safety: every load takes a token and an AbortController,
  * and results are dropped unless their token is still the current one.
  */
 const LXApp = (() => {
@@ -215,8 +215,8 @@ const LXApp = (() => {
 		},
 	};
 
-	/* index.js's tickWords: straight off the playback clock, with a light
-	 * low-pass that swallows jitter and lets real jumps through. */
+	/* How far the sung word is filled: straight off the playback clock, with a
+	 * light low-pass that swallows jitter and lets real jumps through. */
 	function wordFill(words, line, position, still) {
 		const index = LXSync.activeWord(words, position);
 		const target = LXSync.wordProgress(words, index, position);

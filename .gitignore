@@ -1,4 +1,4 @@
-# This app has no build step - nothing here is generated.
+# There is no build step - nothing here is generated.
 # Only editor and OS noise is ignored.
 
 .vscode/
@@ -10,4 +10,3 @@ desktop.ini
 .DS_Store
 
 CLAUDE.md
-./CLAUDE.md
